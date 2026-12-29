@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REPORT OPERASIONAL EAD — Input Laporan Lapangan</title>
+  <meta name="description" content="Formulir Laporan Operasional Troubleshooting dan Maintenance DC Charger (SPKLU) PT Energi Anugerah Divina." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner narrow">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">REPORT OPERASIONAL EAD</h1>
+          <p class="brand-subtitle">PT Energi Anugerah Divina • Form Input Lapangan</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="modePill" class="mode-pill">
+          <span id="modeDot" class="mode-dot"></span>
+          <span id="modeText">Memuat...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container narrow no-print">
+    <!-- Banner Draf Auto-Save -->
+    <div id="draftBanner" class="alert-banner hidden">
+      <span>Draf laporan yang belum terkirim ditemukan dan dipulihkan otomatis.</span>
+      <button type="button" id="btnResetDraft" class="btn btn-outline btn-sm">Kosongkan Formulir</button>
+    </div>
+
+    <!-- Stepper Wizard -->
+    <div id="wizardStepper" class="stepper" role="navigation" aria-label="Langkah Pengisian">
+      <div class="step-item active" data-step="1">
+        <div class="step-num">1</div>
+        <div class="step-label">Informasi Umum</div>
+      </div>
+      <div class="step-item" data-step="2">
+        <div class="step-num">2</div>
+        <div class="step-label" id="step2Label">Detail Laporan</div>
+      </div>
+      <div class="step-item" data-step="3">
+        <div class="step-num">3</div>
+        <div class="step-label">Review &amp; Kirim</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Informasi Umum -->
+    <section id="step1Section">
+      <div class="card card-accent">
+        <h2 class="section-header-title">REPORT OPERASIONAL EAD</h2>
+        <p class="section-desc">
+          Selamat datang di Formulir Laporan Operasional EAD. Untuk memudahkan pendataan, silakan pilih kategori yang sesuai dengan aktivitas yang telah dilakukan:
+        </p>
+        <ol class="desc-list">
+          <li><strong>Troubleshooting</strong> – khusus untuk input hasil penanganan gangguan/kerusakan.</li>
+          <li><strong>Maintenance</strong> – khusus untuk input hasil pemeliharaan dan servis rutin</li>
+        </ol>
+        <p class="section-desc">Terima kasih atas kerja samanya dalam menjaga kelengkapan data laporan.</p>
+        <div class="req-legend">* Menunjukkan pertanyaan yang wajib diisi</div>
+      </div>
+
+      <div class="card">
+        <div class="field-group" id="fg-tanggalPekerjaan">
+          <label class="field-label" for="tanggalPekerjaan">
+            <span>Tanggal Pekerjaan<span class="req">*</span></span>
+          </label>
+          <input type="date" id="tanggalPekerjaan" class="input" required />
+          <div class="field-error">Tanggal pekerjaan wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-namaTeknisi">
+          <label class="field-label" for="namaTeknisi">
+            <span>Nama Teknisi/Petugas<span class="req">*</span></span>
+          </label>
+          <input type="text" id="namaTeknisi" class="input" placeholder="Masukkan nama teknisi / tim lapangan" autocomplete="name" required />
+          <div class="field-error">Nama teknisi/petugas wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-lokasiSpklu">
+          <label class="field-label" for="lokasiSpklu">
+            <span>Lokasi SPKLU<span class="req">*</span></span>
+          </label>
+          <input type="text" id="lokasiSpklu" class="input" list="siteSuggestionsList" placeholder="Contoh: PLN UID Banten, ULP Rivai, SPKLU Center Sedayu" required />
+          <datalist id="siteSuggestionsList"></datalist>
+          <div class="field-error">Lokasi SPKLU wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-kategori">
+          <div class="field-label">
+            <span>Maintenance/Troubleshooting<span class="req">*</span></span>
+          </div>
+          <div class="category-grid">
+            <label class="category-card" id="cardCatMaintenance">
+              <input type="radio" name="kategori" value="Maintenance" style="display:none;" />
+              <div class="category-card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                Maintenance
+              </div>
+              <div class="category-card-desc">Input hasil pemeliharaan berkala, inspeksi fisik, internal &amp; kelistrikan.</div>
+            </label>
+
+            <label class="category-card" id="cardCatTroubleshooting">
+              <input type="radio" name="kategori" value="Troubleshooting" style="display:none;" />
+              <div class="category-card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Troubleshooting
+              </div>
+              <div class="category-card-desc">Input hasil penanganan gangguan, analisa root cause, perbaikan &amp; test charging.</div>
+            </label>
+          </div>
+          <div class="field-error">Pilih Maintenance atau Troubleshooting terlebih dahulu.</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btnClearForm" class="btn btn-outline btn-sm">Kosongkan Formulir</button>
+          <button type="button" id="btnNextStep1" class="btn btn-primary">Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2A: Report Maintenance -->
+    <section id="step2Maintenance" class="hidden">
+      <div class="card card-accent-teal">
+        <h2 class="section-header-title">Report Maintenance</h2>
+        <p class="section-desc">
+          Silakan lengkapi hasil pengecekan rutin dan perawatan berkala yang telah dilakukan. Pastikan seluruh item pemeriksaan tercatat dengan akurat, termasuk penggantian komponen (jika ada) serta catatan rekomendasi atau potensi temuan yang perlu ditindaklanjuti ke depannya.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="field-group" id="fg-jenisMaintenance">
+          <div class="field-label"><span>Jenis Maintenance<span class="req">*</span></span></div>
+          <div id="opt-jenisMaintenance" class="option-grid cols-2"></div>
+          <div class="field-error">Pilih jenis maintenance.</div>
+        </div>
+
+        <div class="field-group" id="fg-jumlahUnitCharger">
+          <label class="field-label" for="jumlahUnitCharger">
+            <span>Jumlah Unit Charger<span class="req">*</span></span>
+          </label>
+          <input type="text" id="jumlahUnitCharger" class="input" placeholder="Contoh: 2 Unit (60 kW & 120 kW)" />
+          <div class="field-error">Jumlah unit charger wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-checklistFisik">
+          <div class="field-label">
+            <span>Checklist Inspeksi Fisik dan Eksterior<span class="req">*</span></span>
+            <button type="button" class="check-all-btn" data-checkall="checklistFisik">Pilih Semua</button>
+          </div>
+          <div id="opt-checklistFisik" class="option-grid"></div>
+          <div class="field-error">Centang minimal satu item inspeksi fisik dan eksterior.</div>
+        </div>
+
+        <div class="field-group" id="fg-checklistInternal">
+          <div class="field-label">
+            <span>Checklist Inspeksi Internal Kabinet dan Sistem Pendingin<span class="req">*</span></span>
+            <button type="button" class="check-all-btn" data-checkall="checklistInternal">Pilih Semua</button>
+          </div>
+          <div id="opt-checklistInternal" class="option-grid"></div>
+          <div class="field-error">Centang minimal satu item inspeksi internal dan sistem pendingin.</div>
+        </div>
+
+        <div class="field-group" id="fg-checklistKelistrikan">
+          <div class="field-label">
+            <span>Checklist Inspeksi Kelistrikan<span class="req">*</span></span>
+            <button type="button" class="check-all-btn" data-checkall="checklistKelistrikan">Pilih Semua</button>
+          </div>
+          <div id="opt-checklistKelistrikan" class="option-grid"></div>
+          <div class="field-error">Centang minimal satu item inspeksi kelistrikan.</div>
+        </div>
+
+        <div class="field-group" id="fg-hasilPengukuranTegangan">
+          <label class="field-label" for="hasilPengukuranTegangan">
+            <span>Hasil Pengukuran Tegangan<span class="req">*</span></span>
+          </label>
+          <textarea id="hasilPengukuranTegangan" class="textarea" placeholder="Contoh: L1-L2: 398V, L2-L3: 399V, L3-L1: 397V, L1-N: 229V, N-G: 0.5V"></textarea>
+          <div class="field-error">Hasil pengukuran tegangan wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-kondisiUmum">
+          <div class="field-label"><span>Kondisi Umum Perangkat Saat Ini<span class="req">*</span></span></div>
+          <div id="opt-kondisiUmum" class="option-grid"></div>
+          <div class="field-error">Pilih kondisi umum perangkat saat ini.</div>
+        </div>
+
+        <div class="field-group" id="fg-penggantianKomponen">
+          <label class="field-label" for="penggantianKomponen">
+            <span>Penggantian Bahan Habis Pakai / Komponen</span>
+            <span class="opt-tag">Opsional</span>
+          </label>
+          <input type="text" id="penggantianKomponen" class="input" placeholder="Contoh: Filter udara, seal pintu, baut terminasi, atau kosongkan jika tidak ada" />
+        </div>
+
+        <div class="field-group" id="fg-detailPekerjaan">
+          <label class="field-label" for="detailPekerjaan">
+            <span>Detail Pekerjaan / Catatan<span class="req">*</span></span>
+          </label>
+          <textarea id="detailPekerjaan" class="textarea" placeholder="Jelaskan pekerjaan perawatan yang dilakukan serta rekomendasi atau potensi temuan..."></textarea>
+          <div class="field-error">Detail pekerjaan / catatan wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-maintDocs">
+          <div class="field-label">
+            <span>Dokumentasi<span class="req">*</span></span>
+            <span class="opt-tag" id="maintDocsCounter">0 / 10 file</span>
+          </div>
+          <p class="field-help">Upload maksimum 10 file yang didukung: drawing, image, atau video. Foto otomatis dikompresi agar hemat kuota.</p>
+          <label class="upload-box" for="maintDocsInput">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <div class="upload-title">Tambahkan file / Ambil foto kamera</div>
+            <div class="upload-sub">Format gambar, video, atau drawing (maks 10 file)</div>
+            <input type="file" id="maintDocsInput" accept="image/*,video/*,.pdf,.svg" multiple style="display:none;" />
+          </label>
+          <div id="maintDocsPreview" class="file-preview-grid"></div>
+          <div class="field-error">Lampirkan minimal 1 file dokumentasi maintenance.</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline btnBackStep1">&larr; Kembali</button>
+          <button type="button" id="btnNextStep2Maint" class="btn btn-teal">Review Laporan &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2B: Report Troubleshooting -->
+    <section id="step2Troubleshooting" class="hidden">
+      <div class="card card-accent-amber">
+        <h2 class="section-header-title">Report Troubleshooting</h2>
+        <p class="section-desc">
+          Silakan lengkapi detail penanganan kendala atau perbaikan yang telah dilakukan. Jelaskan gejala masalah, akar penyebab (root cause), tindakan perbaikan yang diambil, serta status akhir perangkat/sistem secara jelas. Lampirkan foto dokumentasi jika diperlukan sebagai bukti penyelesaian pekerjaan.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="field-group" id="fg-sumberLaporan">
+          <div class="field-label"><span>Sumber Laporan Gangguan<span class="req">*</span></span></div>
+          <div id="opt-sumberLaporan" class="option-grid"></div>
+          <div class="field-error">Pilih sumber laporan gangguan.</div>
+        </div>
+
+        <div class="field-group" id="fg-modelTipeMesin">
+          <label class="field-label" for="modelTipeMesin">
+            <span>Model dan Tipe Mesin<span class="req">*</span></span>
+          </label>
+          <input type="text" id="modelTipeMesin" class="input" placeholder="Contoh: Livoltek DC Fast Charger 120 kW, DAYA+ 60 kW" />
+          <div class="field-error">Model dan tipe mesin wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-serialNumber">
+          <label class="field-label" for="serialNumber">
+            <span>Serial Number</span>
+            <span class="opt-tag">Opsional</span>
+          </label>
+          <input type="text" id="serialNumber" class="input" placeholder="Masukkan Serial Number unit charger jika tersedia" />
+        </div>
+
+        <div class="field-group" id="fg-kategoriPermasalahan">
+          <div class="field-label"><span>Kategori Permasalahan<span class="req">*</span></span></div>
+          <div id="opt-kategoriPermasalahan" class="option-grid"></div>
+          <div class="field-error">Pilih minimal satu kategori permasalahan.</div>
+        </div>
+
+        <div class="field-group" id="fg-kodeError">
+          <label class="field-label" for="kodeError">
+            <span>Kode Error / Fault Code yang Muncul<span class="req">*</span></span>
+          </label>
+          <input type="text" id="kodeError" class="input" placeholder="Contoh: Isolation Fault, Module Comm Error, GunA PowerModuleOccipd" />
+          <div class="field-error">Kode error / fault code wajib diisi (tulis "Tidak ada" jika tidak muncul kode).</div>
+        </div>
+
+        <div class="field-group" id="fg-kronologiRootCause">
+          <label class="field-label" for="kronologiRootCause">
+            <span>Kronologi &amp; Penyebab Masalah (Root Cause)<span class="req">*</span></span>
+          </label>
+          <textarea id="kronologiRootCause" class="textarea" placeholder="Jelaskan kronologi gangguan dan hasil analisa penyebab masalah..."></textarea>
+          <div class="field-error">Kronologi &amp; penyebab masalah wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-tindakanPerbaikan">
+          <label class="field-label" for="tindakanPerbaikan">
+            <span>Tindakan Perbaikan yang Dilakukan<span class="req">*</span></span>
+          </label>
+          <textarea id="tindakanPerbaikan" class="textarea" placeholder="Jelaskan langkah perbaikan dan komponen yang diganti (jika ada)..."></textarea>
+          <div class="field-error">Tindakan perbaikan wajib diisi.</div>
+        </div>
+
+        <div class="field-group" id="fg-hasilTestCharging">
+          <div class="field-label"><span>Hasil Uji Coba Pengisian (Test Charging)<span class="req">*</span></span></div>
+          <div id="opt-hasilTestCharging" class="option-grid"></div>
+          <div class="field-error">Pilih hasil uji coba pengisian.</div>
+        </div>
+
+        <div class="field-group" id="fg-statusAkhir">
+          <div class="field-label"><span>Status Akhir<span class="req">*</span></span></div>
+          <div id="opt-statusAkhir" class="option-grid"></div>
+          <div class="field-error">Pilih status akhir perangkat.</div>
+        </div>
+
+        <div class="field-group" id="fg-troubleDocs">
+          <div class="field-label">
+            <span>Dokumentasi</span>
+            <span class="opt-tag" id="troubleDocsCounter">Opsional • 0 / 1 file</span>
+          </div>
+          <p class="field-help">Upload 1 file yang didukung: image atau video.</p>
+          <label class="upload-box" for="troubleDocsInput">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <div class="upload-title">Tambahkan file / Ambil foto kamera</div>
+            <div class="upload-sub">Maksimal 1 file gambar atau video</div>
+            <input type="file" id="troubleDocsInput" accept="image/*,video/*" style="display:none;" />
+          </label>
+          <div id="troubleDocsPreview" class="file-preview-grid"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline btnBackStep1">&larr; Kembali</button>
+          <button type="button" id="btnNextStep2Trouble" class="btn btn-teal">Review Laporan &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Review & Kirim -->
+    <section id="step3Review" class="hidden">
+      <div class="card card-accent">
+        <h2 class="section-header-title">Review Laporan Sebelum Kirim</h2>
+        <p class="section-desc">Periksa kembali seluruh data yang telah diisi. Klik <strong>Ubah</strong> jika masih ada bagian yang ingin diperbaiki.</p>
+      </div>
+
+      <div class="card">
+        <div id="reviewContent"></div>
+
+        <div class="field-group" style="margin-top:18px;">
+          <div class="field-label">
+            <span>Tanda Tangan Teknisi / Petugas</span>
+            <span class="opt-tag">Opsional</span>
+          </div>
+          <div class="sig-wrapper">
+            <canvas id="signatureCanvas" class="sig-canvas"></canvas>
+            <div class="sig-toolbar">
+              <span>Tanda tangani di area putih (jari atau mouse)</span>
+              <button type="button" id="btnClearSig" class="btn btn-outline btn-sm">Hapus TTD</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btnBackStep2" class="btn btn-outline">&larr; Kembali</button>
+          <button type="button" id="btnSubmitReport" class="btn btn-primary">Kirim Laporan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUCCESS SCREEN -->
+    <section id="successSection" class="hidden">
+      <div class="card success-box">
+        <div class="success-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <h2 class="section-header-title">Laporan Berhasil Dikirim!</h2>
+        <div id="successTicketId" class="ticket-code">EAD-...</div>
+        <p id="successSyncMsg" class="section-desc"></p>
+
+        <div id="waSummaryPreview" class="wa-preview"></div>
+
+        <div class="btn-group" style="justify-content:center;">
+          <button type="button" id="btnCopyWA" class="btn btn-teal">Salin Ringkasan WhatsApp</button>
+          <button type="button" id="btnPrintPDF" class="btn btn-outline">Cetak / Simpan PDF</button>
+          <button type="button" id="btnNewReport" class="btn btn-primary">Buat Laporan Baru</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Area Cetak PDF -->
+  <div id="printArea"></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/storage.js"></script>
+  <script src="assets/form.js"></script>
+</body>
+</html>
